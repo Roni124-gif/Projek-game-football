@@ -24,7 +24,7 @@ SRC = ROOT / 'src'
 
 for script in ('make-og.py', 'make-hero.py'):
     subprocess.run(['python3', str(Path(__file__).resolve().parent / script)], check=True)
-game = (ROOT / 'dist' / 'sovereign-v16.html').read_text()
+game = (ROOT / 'dist' / 'sovereign-v17.html').read_text()
 
 def rep(a, b, count=1):
     global game
@@ -52,9 +52,9 @@ head = f'''<link rel="canonical" href="{ORIGIN}/play/">
 rep('</head>', head)
 
 # --- the brand mark links home, so /play/ is not a dead end for crawlers or readers ---
-rep('<header><div class="brand"><div class="logo"><span>♜</span></div><div><strong>SOVEREIGN</strong><div class="eyebrow">Political sandbox · V16</div></div></div>',
+rep('<header><div class="brand"><div class="logo"><span>♜</span></div><div><strong>SOVEREIGN</strong><div class="eyebrow">Political sandbox · V17</div></div></div>',
     '<header><a class="brand homelink" href="/" title="Sovereign home"><div class="logo"><span>♜</span></div>'
-    '<div><strong>SOVEREIGN</strong><div class="eyebrow">Political sandbox · V16</div></div></a>')
+    '<div><strong>SOVEREIGN</strong><div class="eyebrow">Political sandbox · V17</div></div></a>')
 rep('</style>', '.homelink{text-decoration:none;color:inherit}.homelink:hover strong{color:var(--accent)}\n</style>')
 
 (SITE / 'play' / 'index.html').write_text(game)

@@ -3,23 +3,28 @@
 Proyek permainan berbasis web. Sekarang berisi **Sovereign** — game simulasi geopolitik
 (memimpin negara) yang telah diperbaiki dan disesuaikan untuk **mobile/HP**.
 
-## Sovereign (versi V16 — Built for Phones)
+## Sovereign (versi V17 — Game Shell)
 
 Game sandbox geopolitik: memimpin salah satu dari **204 negara asli**, mengatur kebijakan
 fiskal, bank sentral, manajemen kota, perdagangan, dan diplomasi. Model ekonomi nyata
 (fungsi produksi Cobb-Douglas, kurva Phillips, hukum Okun) yang berjalan bulan demi bulan.
 Gratis, tanpa akun, satu file HTML, bekerja offline.
 
-### Perbaikan di V16 (mobile-first)
+### Perbaikan di V17 (game shell — tampilan & rasa layaknya game)
 
-- **Bar navigasi bawah** di layar kecil (sidebar kiri diganti tab bar bawah, touch-friendly).
-- **Transport cluster mengambang** (▶ / ▸|) untuk play & step dengan satu ibu jari.
-- **Control berukuran jari**: tombol, slider, select minimal 44px; double-tap zoom dimatikan.
-- **Safe-area insets** agar bar tidak tertutup notch/home indicator.
-- **Dukungan landscape** untuk HP lanskap (peta tetap bisa dipakai).
-- **Chip peringkat global** di Overview: peringkat output negaramu di antara 204 negara.
-- Guide diperbarui dengan penjelasan layout V16.
-- Simulasi **tidak diubah** — semua invarian engine (model produksi, migrasi save, dll.) tetap teruji.
+- **Layar judul game** — logo ♜ besar, judul SOVEREIGN, tombol **▶ Start**, dan **Continue**
+  jika ada save, sebelum memilih negara.
+- **HUD game** — header sekarang menampilkan bendera negara, nama pemimpin (President /
+  Prime Minister / Leader sesuai institusi), dan **TURN** beserta tanggal, dengan animasi
+  pulse saat waktu berjalan.
+- **NEXT TURN** — tombol besar di footer panel untuk maju satu bulan, mudah dijangkau.
+- **Card ala game** — blok panel, stat, event, policy, dan mode difficulty diberi gaya game
+  (border gold, shadow, header strip, tombol gradien dengan efek tekan).
+- **Mobile tetap dijaga** — bottom tab bar, transport cluster, control sentuh, dan
+  safe-area dari V16; tata letak HP diperbaiki agar header yang lebih tinggi tidak
+  menindih peta.
+- Simulasi **tidak diubah** — semua invarian engine (model produksi, migrasi save, dll.)
+  tetap teruji (20 check PASS).
 
 ### Membangun
 
