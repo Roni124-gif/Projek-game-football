@@ -809,7 +809,7 @@ run(`window.reformTrial=(key,val)=>{newGame();applyDifficulty('medium',true);S.p
  for(let i=0;i<120;i++)simulateMonth();
  const n=player();return {approval:n.approval,inequality:n.inequality,human:n.human,clean:n.clean,rentBurden:n.rentBurden,
   housingSupply:n.housingSupply,participation:n.participation,crime:n.crime,investShare:n.investShare,tfp:n.tfp};}`);
-run("window.ctl=reformTrial(null)");
+run("window.ctl=window.reformTrial(null)");
 for (const [key, val, expect] of [
  ['basicIncome',4,{inequality:-1,approval:1,participation:-1}],
  ['paidLeave',52,{participation:1,human:1}],
@@ -821,12 +821,12 @@ for (const [key, val, expect] of [
  ['rentControl',100,{rentBurden:-1,housingSupply:-1}],
  ['drugPolicy',100,{crime:-1}],
 ]) {
- run(`window.rt=reformTrial('${key}',${val})`);
+ run(`window.rt=window.reformTrial('${key}',${val})`);
  for (const [metric, dir] of Object.entries(expect))
   assert.equal(run(`Math.sign(window.rt.${metric}-window.ctl.${metric})`), dir, key+' moves '+metric+(dir>0?' up':' down'));
  assert(run('Object.values(window.rt).every(Number.isFinite)'), key+' leaves every quantity finite');
 }
-assert(run('Math.abs(reformTrial(null).approval-window.ctl.approval)<1e-9'), 'the control is deterministic');
+assert(run('Math.abs(window.reformTrial(null).approval-window.ctl.approval)<1e-9'), 'the control is deterministic');
 // Y* = A K^a L^(1-a) still holds with the productivity drag applied.
 run("newGame();applyDifficulty('medium',true);S.options.infiniteCapital=true;S.options.fastReforms=true;enact({...player().targets,carbonTax:150,wealthTax:3});simulateMonth()");
 assert(run(`S.nations.every(n=>{const L=n.pop*n.participation*(1-n.nairu/100);
